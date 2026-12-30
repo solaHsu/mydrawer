@@ -1,0 +1,17 @@
+[Unit]
+Description=DrawAI private illustration library
+
+[Service]
+Type=simple
+WorkingDirectory=%h/drawAI
+ExecStart=%h/drawAI/.venv/bin/python -I -B %h/drawAI/server.py --data %h/drawAI/.local
+Restart=on-failure
+RestartSec=8
+UMask=0077
+NoNewPrivileges=yes
+MemoryHigh=640M
+MemoryMax=920M
+TasksMax=32
+
+[Install]
+WantedBy=default.target

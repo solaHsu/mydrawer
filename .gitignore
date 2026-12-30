@@ -1,0 +1,14 @@
+.venv/
+.local/
+__pycache__/
+*.pyc
+dist/
+aliyun-setup.txt
+cloud_known_hosts
+drawai.ssh
+drawai_cloud*
+*.key
+*.pem
+*.sqlite*
+.env
+.env.*

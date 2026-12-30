@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131619">
+<title>DrawAI · 插画资料库</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css">
+<script src="/gallery.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden width="0" height="0" aria-hidden="true">
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.7 13A5.7 5.7 0 0 1 12 5.2 5.7 5.7 0 0 1 20.3 13Z"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+ <symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4v18h6m5-14 5 5-5 5m-6-5h11"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+</svg>
+<header><img src="/logo.svg" width="36" height="36" alt=""><b>DrawAI</b><span id="brand">插画资料库</span><div class="spacer"></div><small id="status">正在连接</small><button id="logoutBtn" title="退出登录" hidden><svg><use href="#logout"/></svg></button></header>
+<main>
+<section id="signin" hidden>
+  <div class="night"></div>
+  <form id="login"><p class="eyebrow">DRAWAI &nbsp; / &nbsp; PRIVATE LIBRARY</p><h1>访问私人图库</h1>
+  <label for="key">图库访问密钥</label>
+  <input type="password" id="key" autocomplete="current-password" required placeholder="输入 DrawAI 专用密钥">
+  <button class="primary" type="submit">进入图库 &nbsp; →</button><p class="error" id="error" role="alert"></p></form>
+</section>
+<section id="library" hidden>
+ <div class="row"><h1>插画库</h1><span id="total"></span><div class="spacer"></div>
+ <button id="choose" class="primary"><svg><use href="#plus"/></svg>导入图片</button></div>
+ <div class="tools"><nav><button class="current" id="all"><svg><use href="#grid"/></svg>全部图片</button>
+ <button id="stars"><svg><use href="#heart"/></svg>收藏</button></nav>
+ <div class="spacer"></div><label class="search"><svg><use href="#find"/></svg><input type="search" id="query" placeholder="搜索文件名" aria-label="搜索文件名"></label>
+ <select aria-label="排列顺序" id="order"><option value="new">最近导入</option><option value="old">最早导入</option><option value="name">文件名称</option></select></div>
+ <div id="notice" role="status"></div>
+ <div id="welcome" class="night" hidden><div><p class="eyebrow">01 &nbsp; / &nbsp; COLLECTION</p><h2>从第一张插画开始</h2><p>拖入图片，或选择本机文件。原图会保存到服务器，<br>相同文件只保留一份。</p><button class="primary" id="start">选择图片</button><p class="note">JPG · PNG · WEBP &nbsp; / &nbsp; 每张最多 32 MB</p></div></div>
+ <p id="none" hidden>没有匹配的图片</p><div id="tiles"></div>
+ <button id="more" hidden>加载更多</button>
+ <input id="files" type="file" multiple accept="image/png,image/jpeg,image/webp" hidden>
+</section>
+</main>
+<dialog id="preview"><div class="row"><span id="caption"></span><button id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button></div><img id="full" alt="原图预览"></dialog>
+</body></html>

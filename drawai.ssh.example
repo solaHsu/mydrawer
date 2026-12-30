@@ -1,0 +1,4 @@
+Host drawai-site
+    HostName gallery.example.com
+    User drawai
+    Port 22
